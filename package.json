@@ -1,0 +1,18 @@
+{
+  "name": "lontara-sunyi",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Lontara Sunyi - Pulau yang Hilang. Petualangan budaya 3D Sulawesi Selatan.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --open",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "three": "^0.160.0"
+  },
+  "devDependencies": {
+    "vite": "^5.4.0"
+  }
+}

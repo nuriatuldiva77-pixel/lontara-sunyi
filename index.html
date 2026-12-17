@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lontara Sunyi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <canvas id="c"></canvas>
+
+  <!-- LAYAR JUDUL -->
+  <section id="title" aria-label="Layar judul">
+    <div class="title-stage">
+      <img src="/images/title.jpg" alt="Lontara Sunyi" draggable="false" />
+      <button id="hotStart" class="hot" style="left:31%;top:45%;width:34%;height:15.5%" aria-label="Start Game"></button>
+      <button id="hotSet" class="hot" style="left:31%;top:65%;width:28%;height:15%" aria-label="Settings"></button>
+    </div>
+  </section>
+
+  <!-- DASHBOARD (pemilihan tokoh) -->
+  <main id="dashboard" class="screen" hidden>
+    <section class="dash-left">
+      <p class="tag">Petualangan budaya 3D · Sulawesi Selatan</p>
+      <h1>LONTARA SUNYI</h1>
+      <p class="sub">Pulau yang Hilang</p>
+      <p class="blurb">Seorang pelaut muda tersesat di sebuah pulau yang tidak ada di peta, dan menemukan museum tempat benda-benda bisa bicara. Bersama pemandu bernama Macca, jelajahi delapan ruangan warisan budaya Sulawesi Selatan agar pintu keluar terbuka.</p>
+
+      <div class="creator">
+        <label class="field">Nama panggilan
+          <input id="inName" maxlength="14" placeholder="Si Pelaut" autocomplete="off" />
+        </label>
+        <div class="field">Tokoh
+          <div class="seg" id="segGender">
+            <button data-g="male" class="on">Laki-laki</button>
+            <button data-g="female">Perempuan</button>
+          </div>
+        </div>
+        <div class="field">Warna rambut
+          <div class="swatches" id="swHair"></div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="btnNew" class="primary">Mulai petualangan</button>
+        <button id="btnContinue">Lanjutkan</button>
+      </div>
+    </section>
+
+    <aside class="dash-right">
+      <nav class="tabs">
+        <button data-tab="badges" class="on">Lencana</button>
+        <button data-tab="wardrobe">Lemari</button>
+        <button data-tab="help">Cara main</button>
+      </nav>
+      <div id="tab-badges" class="tab"></div>
+      <div id="tab-wardrobe" class="tab" hidden></div>
+      <div id="tab-help" class="tab" hidden>
+        <ul class="help">
+          <li><b>W A S D</b> atau panah untuk berjalan, <b>Shift</b> untuk berlari, <b>Spasi</b> (atau tombol <b>Lompat</b>) untuk melompat.</li>
+          <li>Seret mouse untuk memutar kamera, roda mouse untuk zoom.</li>
+          <li><b>E</b> untuk berbicara dan berinteraksi. <b>C</b> membuka lemari pakaian. <b>Esc</b> menjeda game.</li>
+          <li>Saat game dibuka, kamu masuk ke <b>Galeri Pembuka</b> dulu: lihat tiga pajangan, bicara dengan Macca, selesaikan dua misi kuis, lalu lewati pintu lengkung untuk memilih tokoh.</li>
+          <li>Masuk gerbang cukup dengan berjalan melewatinya. Gerbang berikutnya terkunci sampai gerbang sebelumnya selesai.</li>
+          <li>Setiap ruangan: bicara dengan Macca, temukan 3 benda (yang melayang tinggi harus diraih sambil melompat), selesaikan game khas gerbang itu (berbeda di tiap ruangan), sentuh benda bercahaya, baca penjelasannya, lalu jawab 2 pertanyaan.</li>
+          <li>Setelah delapan ruangan selesai, selesaikan puzzle delapan lambang di meja peta (petunjuk diacak, maksimal 3 kali salah sebelum diacak ulang) untuk memunculkan Pintu Keluar.</li>
+          <li>Adegan film bisa dilewati: <b>Lewati bagian</b> (hanya adegan yang sedang tayang) atau <b>Lewati semua adegan</b> (Esc). Dialog punya tombol <b>Lewati dialog</b>.</li>
+          <li>Pilih tokoh <b>Perempuan</b> dan ceritanya memakai tokoh <b>Nenek</b>; pilih <b>Laki-laki</b> dan ceritanya memakai tokoh <b>Kakek</b>.</li>
+        </ul>
+      </div>
+      <div class="foot">
+        <label>Suara <input id="vol" type="range" min="0" max="1" step="0.05" value="0.6" /></label>
+        <button id="btnReset" class="ghost">Hapus progres</button>
+      </div>
+    </aside>
+  </main>
+
+  <!-- HUD -->
+  <div id="hud" hidden>
+    <div class="hud-top">
+      <div class="hud-room"><b id="hudRoom"></b><span id="hudObj"></span><span id="hudHint"></span></div>
+      <div id="hudBadges"></div>
+    </div>
+    <div id="prompt" hidden></div>
+    <div class="hud-btns">
+      <button id="bJump" title="Lompat (Spasi)">Lompat</button>
+      <button id="bWard" title="Lemari pakaian (C)">Lemari</button>
+      <button id="bPause" title="Jeda (Esc)">Jeda</button>
+    </div>
+  </div>
+
+  <button id="bSkipPart" hidden title="Lewati hanya bagian yang sedang tayang">Lewati bagian ▶</button>
+  <button id="bSkip" hidden title="Lewati semua adegan (Esc)">Lewati semua adegan ▶▶</button>
+  <div id="modal" hidden><div id="card"></div></div>
+  <div id="toast"></div>
+  <div id="curtain"></div>
+
+  <script type="module" src="/src/main.js"></script>
+
+<div id="joystick-zone">
+    <div id="joystick-base">
+      <div id="joystick-stick"></div>
+    </div>
+  </div>
+  <button id="bInteract" class="mobile-action-btn">Aksi</button>
+</body>
+</body>
+</html>
